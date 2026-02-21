@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Cute Love</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(to bottom,#ffd6e8,#fff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Comic Sans MS;
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart-bg{
+    position:absolute;
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.6;
+}
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* Container */
+.container{
+    text-align:center;
+    position:relative;
+}
+
+/* Bears Area */
+.bears{
+    position:relative;
+    width:500px;
+    height:300px;
+    margin:auto;
+}
+
+/* Head */
+.head{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    position:absolute;
+    bottom:60px;
+    transition:1s;
+}
+
+/* Brown */
+.brown{
+    background:#d49a6a;
+    left:80px;
+}
+
+/* White */
+.white{
+    background:#fff;
+    right:80px;
+}
+
+/* Ears */
+.ear{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    position:absolute;
+    top:-20px;
+    background:inherit;
+}
+.left-ear{left:10px;}
+.right-ear{right:10px;}
+
+/* Eyes */
+.eye{
+    width:15px;
+    height:15px;
+    background:#333;
+    border-radius:50%;
+    position:absolute;
+    top:60px;
+    animation:blink 4s infinite;
+}
+.eye.left{left:45px;}
+.eye.right{right:45px;}
+
+@keyframes blink{
+    0%,95%,100%{height:15px;}
+    97%{height:2px;}
+}
+
+/* Mouth */
+.mouth{
+    width:30px;
+    height:20px;
+    border-bottom:4px solid #333;
+    border-radius:0 0 30px 30px;
+    position:absolute;
+    top:90px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* Blush */
+.blush{
+    width:25px;
+    height:25px;
+    background:pink;
+    border-radius:50%;
+    position:absolute;
+    top:80px;
+    opacity:0.6;
+    transition:0.5s;
+}
+.blush.left{left:20px;}
+.blush.right{right:20px;}
+
+/* Question */
+.question{
+    font-size:24px;
+    font-weight:bold;
+}
+
+/* Buttons */
+button{
+    padding:10px 20px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#999;
+    color:white;
+    position:relative;
+}
+
+/* Kiss Movement */
+.kissMoveBrown{
+    transform:translateX(80px) scale(1.1);
+}
+
+.kissMoveWhite{
+    transform:translateX(-80px) scale(1.1);
+}
+
+/* Big Kiss Heart */
+.bigHeart{
+    position:absolute;
+    font-size:80px;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%) scale(0);
+    animation:bigPop 1s forwards;
+}
+
+@keyframes bigPop{
+    to{transform:translateX(-50%) scale(1.3);}
+}
+
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<20;i++){
+    let h=document.createElement("div");
+    h.innerHTML="💖";
+    h.className="heart-bg";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<div class="container">
+
+<div class="bears">
+
+<!-- Brown -->
+<div class="head brown">
+    <div class="ear left-ear"></div>
+    <div class="ear right-ear"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="mouth"></div>
+    <div class="blush left"></div>
+    <div class="blush right"></div>
+</div>
+
+<!-- White -->
+<div class="head white">
+    <div class="ear left-ear"></div>
+    <div class="ear right-ear"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="mouth"></div>
+    <div class="blush left"></div>
+    <div class="blush right"></div>
+</div>
+
+</div>
+
+<div class="question">Do you love me? 🥺</div>
+<button class="yes">Yes 💖</button>
+<button class="no">No 😜</button>
+
+</div>
+
+<script>
+
+let yes=document.querySelector(".yes");
+let no=document.querySelector(".no");
+let size=18;
+
+/* No button runs away */
+no.addEventListener("mouseover",function(){
+    no.style.position="absolute";
+    no.style.left=Math.random()*400+"px";
+    no.style.top=Math.random()*200+"px";
+});
+
+/* Yes grows */
+yes.addEventListener("mouseover",function(){
+    size+=6;
+    yes.style.fontSize=size+"px";
+});
+
+/* Final Kiss */
+yes.addEventListener("click",function(){
+
+    document.querySelector(".brown").classList.add("kissMoveBrown");
+    document.querySelector(".white").classList.add("kissMoveWhite");
+
+    /* Eyes close */
+    document.querySelectorAll(".eye").forEach(e=>{
+        e.style.height="3px";
+    });
+
+    /* Blush darker */
+    document.querySelectorAll(".blush").forEach(b=>{
+        b.style.background="#ff6b9a";
+        b.style.opacity="1";
+    });
+
+    /* Big heart */
+    let big=document.createElement("div");
+    big.innerHTML="💋❤️";
+    big.className="bigHeart";
+    document.querySelector(".bears").appendChild(big);
+
+    document.querySelector(".question").innerHTML="Awwwwww 🥰";
+
+    yes.style.display="none";
+    no.style.display="none";
+});
+
+</script>
+
+</body>
+</html>
